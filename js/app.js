@@ -1475,7 +1475,7 @@
     bindCopyAction($("#copy-email-btn"), () => DATA.profile.email, "Email");
     bindCopyAction($("#copy-phone-btn"), () => DATA.profile.phone, "Phone");
 
-    let cachedWeb3FormsKey = DATA.profile.web3formsKey || "";
+    let cachedWeb3FormsKey = (DATA.profile.web3formsKey || "").trim();
 
     async function getWeb3FormsKey() {
       if (cachedWeb3FormsKey) return cachedWeb3FormsKey;
@@ -1492,11 +1492,12 @@
         throw new Error(`Mail config endpoint returned HTTP ${configRes.status}`);
       }
 
-      if (!configRes.ok || !configData.success || !configData.accessKey) {
+      const key = typeof configData.accessKey === "string" ? configData.accessKey.trim() : "";
+      if (!configRes.ok || !configData.success || !key) {
         throw new Error(configData.message || `Unable to load mail config (HTTP ${configRes.status})`);
       }
 
-      cachedWeb3FormsKey = configData.accessKey;
+      cachedWeb3FormsKey = key;
       return cachedWeb3FormsKey;
     }
 
