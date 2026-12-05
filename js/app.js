@@ -1492,8 +1492,7 @@
         return;
       }
 
-      const accessKey = DATA.profile.web3formsKey || "77b7283d-c9f4-4c6a-a51d-486fbee3cd0d";
-
+      
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "SENDING DISPATCH...";
@@ -1501,16 +1500,15 @@
       feedback.textContent = "Transmitting message to command inbox...";
 
       try {
-        const res = await fetch("https://api.web3forms.com/submit", {
+
+        const res = await fetch("/api/contact", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify({
-            access_key: accessKey,
-            subject: `New Portfolio Dispatch from ${name}`,
-            from_name: "Shiwant Goyal Portfolio",
+            
             name,
             email,
             message: body,
