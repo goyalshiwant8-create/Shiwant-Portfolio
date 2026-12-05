@@ -1475,6 +1475,31 @@
     bindCopyAction($("#copy-email-btn"), () => DATA.profile.email, "Email");
     bindCopyAction($("#copy-phone-btn"), () => DATA.profile.phone, "Phone");
 
+    let cachedWeb3FormsKey = DATA.profile.web3formsKey || "";
+
+    async function getWeb3FormsKey() {
+      if (cachedWeb3FormsKey) return cachedWeb3FormsKey;
+
+      const configRes = await fetch("/api/contact", {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      });
+      const rawConfig = await configRes.text();
+      let configData = {};
+      try {
+        configData = rawConfig ? JSON.parse(rawConfig) : {};
+      } catch {
+        throw new Error(`Mail config endpoint returned HTTP ${configRes.status}`);
+      }
+
+      if (!configRes.ok || !configData.success || !configData.accessKey) {
+        throw new Error(configData.message || `Unable to load mail config (HTTP ${configRes.status})`);
+      }
+
+      cachedWeb3FormsKey = configData.accessKey;
+      return cachedWeb3FormsKey;
+    }
+
     $("#contact-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameInput = $("#msg-name");
@@ -1504,13 +1529,20 @@
       feedback.textContent = "Transmitting message to command inbox...";
 
       try {
-        const res = await fetch("/api/contact", {
+        const accessKey = await getWeb3FormsKey();
+
+        // Web3Forms rejects server-side Vercel IPs with 403; submit directly from browser.
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify({
+            access_key: accessKey,
+            subject: `New Portfolio Dispatch from ${name}`,
+            from_name: "Shiwant Goyal Portfolio",
+            replyto: email,
             name,
             email,
             message: body,
