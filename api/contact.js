@@ -7,6 +7,7 @@ export default async function handler(req, res) {
   }
 
   try {
+    console.log("WEB3FORMS_KEY exists:", !!process.env.WEB3FORMS_KEY);
     const { name, email, message } = req.body;
 
     const response = await fetch(
