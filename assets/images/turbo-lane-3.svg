@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06060b" />
+      <stop offset="55%" stop-color="#130e2b" />
+      <stop offset="100%" stop-color="#1e1540" />
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111022" />
+      <stop offset="100%" stop-color="#07070e" />
+    </linearGradient>
+    <linearGradient id="nitro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#311068" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#sky)" />
+
+  <!-- Glowing Dungeon Moon / Portal -->
+  <circle cx="640" cy="240" r="145" fill="#8b5cf6" fill-opacity="0.2" />
+  <circle cx="640" cy="240" r="112" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="640" cy="240" r="78" stroke="#8b5cf6" stroke-opacity="0.5" stroke-width="1.5" />
+
+  <!-- Distant Cyber Skyline -->
+  <path d="M0 330H80V260H130V330H180V220H240V330H310V270H370V330H890V250H945V330H1010V210H1075V330H1140V275H1210V330H1280V360H0V330Z" fill="#080812" />
+
+  <!-- Perspective 3-Lane Highway -->
+  <polygon points="520,330 760,330 1240,720 40,720" fill="url(#road)" stroke="#8b5cf6" stroke-width="3" />
+  <!-- Lane Dividers -->
+  <line x1="600" y1="330" x2="430" y2="720" stroke="#22d3ee" stroke-width="5" stroke-dasharray="28 24" stroke-opacity="0.82" />
+  <line x1="680" y1="330" x2="850" y2="720" stroke="#22d3ee" stroke-width="5" stroke-dasharray="28 24" stroke-opacity="0.82" />
+
+  <!-- Rival Traffic Cars -->
+  <g transform="translate(515 395)">
+    <rect x="0" y="0" width="76" height="40" rx="8" fill="#17182d" stroke="#22d3ee" stroke-width="2" />
+    <rect x="8" y="24" width="16" height="7" rx="2" fill="#22d3ee" />
+    <rect x="52" y="24" width="16" height="7" rx="2" fill="#22d3ee" />
+  </g>
+  <g transform="translate(725 445)">
+    <rect x="0" y="0" width="98" height="48" rx="9" fill="#1b142c" stroke="#c084fc" stroke-width="2" />
+    <rect x="10" y="30" width="22" height="8" rx="2" fill="#c084fc" />
+    <rect x="66" y="30" width="22" height="8" rx="2" fill="#c084fc" />
+  </g>
+
+  <!-- Nitro Light Trails -->
+  <polygon points="586,588 606,588 570,720 532,720" fill="url(#nitro)" />
+  <polygon points="674,588 694,588 748,720 710,720" fill="url(#nitro)" />
+
+  <!-- Hero Sports Car -->
+  <g transform="translate(550 512)">
+    <polygon points="24,38 52,6 128,6 156,38" fill="#111124" stroke="#22d3ee" stroke-width="2.5" />
+    <polygon points="48,14 132,14 146,38 34,38" fill="#1c1438" />
+    <rect x="8" y="38" width="164" height="50" rx="10" fill="#0b0b16" stroke="#8b5cf6" stroke-width="2.5" />
+    <rect x="14" y="28" width="152" height="9" rx="3" fill="#22d3ee" />
+    <rect x="20" y="52" width="42" height="12" rx="3" fill="#8b5cf6" />
+    <rect x="118" y="52" width="42" height="12" rx="3" fill="#8b5cf6" />
+    <rect x="68" y="64" width="44" height="10" rx="2" fill="#22d3ee" fill-opacity="0.85" />
+  </g>
+
+  <!-- Speed Lines -->
+  <line x1="80" y1="620" x2="230" y2="470" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="3" />
+  <line x1="1200" y1="620" x2="1050" y2="470" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="3" />
+  <line x1="160" y1="450" x2="290" y2="380" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="2" />
+  <line x1="1120" y1="450" x2="990" y2="380" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Arcade HUD Overlay -->
+  <g transform="translate(46 42)">
+    <rect width="264" height="74" rx="8" fill="#06060b" fill-opacity="0.88" stroke="#22d3ee" stroke-width="2" />
+    <text x="18" y="28" fill="#22d3ee" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">TURBO-LANE 3 // SPEED</text>
+    <text x="18" y="58" fill="#f4f4fb" font-family="sans-serif" font-size="28" font-weight="800">284 KM/H</text>
+  </g>
+  <g transform="translate(970 42)">
+    <rect width="264" height="74" rx="8" fill="#06060b" fill-opacity="0.88" stroke="#8b5cf6" stroke-width="2" />
+    <text x="18" y="28" fill="#c084fc" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">NITRO COMBO x4</text>
+    <text x="18" y="58" fill="#22d3ee" font-family="sans-serif" font-size="26" font-weight="800">048,920 PTS</text>
+  </g>
+</svg>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8b5cf6" />
+  <meta name="description" content="Shadow Monarch System Full-Stack Developer Portfolio — featuring College Buddy, Turbo-Lane 3, interactive skill platformer, and live GitHub sync." />
+  <title>Shiwant Goyal · Full-Stack Developer Portfolio</title>
+
+  <!-- Typography: Orbitron RPG System Display + Chakra Petch UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Orbitron:wght@700;800;900&family=Syne:wght@700;800&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-home">
+  <!-- =========================================================
+       FIXED BACKGROUND STAGE
+       ========================================================= -->
+  <div id="bg" aria-hidden="true">
+    <div id="bg-stripes"></div>
+    <div id="bg-art-wrap">
+      <img id="bg-art-img" src="assets/images/hero-bg.jpg" onerror="this.onerror=null;this.src='assets/images/hero-bg.svg';" alt="" />
+    </div>
+    <div id="bg-katakana"></div>
+    <canvas id="bg-ember-canvas"></canvas>
+    <div id="bg-halftone"></div>
+    <div id="bg-vignette"></div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN WIPE OVERLAY (SHADOW MONARCH DAGGER SLASH)
+       ========================================================= -->
+  <div id="wipe" aria-hidden="true">
+    <div class="wipe-band wipe-band--violet"></div>
+    <div class="wipe-band wipe-band--cyan"></div>
+    <div class="wipe-dagger">
+      <svg viewBox="0 0 210 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 22L78 5L158 22L78 39L12 22Z" fill="#f4f4fb" stroke="#22d3ee" stroke-width="2.5" />
+        <path d="M40 22L142 22" stroke="#8b5cf6" stroke-width="3" />
+        <path d="M158 22H186" stroke="#c084fc" stroke-width="4" stroke-linecap="round" />
+        <circle cx="194" cy="22" r="7" stroke="#22d3ee" stroke-width="2.8" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SHELL & PERSISTENT HUD
+       ========================================================= -->
+  <div id="shell">
+    <header id="hud-top">
+      <div class="hud-left">
+        <button id="hud-home-btn" class="hud-crest-btn" type="button" aria-label="Return to Home">
+          <span class="crest-sigil" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,2 35,11 35,29 20,38 5,29 5,11" fill="#0d0b1a" stroke="#8b5cf6" stroke-width="2.2" />
+              <circle cx="20" cy="20" r="9" stroke="#22d3ee" stroke-width="1.6" />
+              <path d="M20 7L23 17L33 20L23 23L20 33L17 23L7 20L17 17L20 7Z" fill="#22d3ee" />
+            </svg>
+          </span>
+          <span id="hud-initials" class="crest-initials">SG</span>
+        </button>
+        <div id="hud-location" class="hud-location-tag">SECTOR 00 // MAIN GATE</div>
+      </div>
+
+      <div class="hud-right">
+        <button id="ost-toggle" class="hud-pill ost-pill" type="button" aria-pressed="false" title="Toggle OST Theme & SFX (M)">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="ost-label">OST // ARISE</span>
+        </button>
+        <div id="hud-clock" class="hud-pill clock-pill" aria-label="Local time">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span id="clock-text">LOCAL 00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         5 PORTFOLIO SCREENS
+         ========================================================= -->
+    <main id="stage">
+      <!-- 1. HERO / HOME -->
+      <section class="screen is-active" id="screen-home" data-screen="home" aria-label="Home">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="system-seal" id="hero-kanji-seal">◈</span>
+              <span id="hero-eyebrow-text">SYSTEM NOTIFICATION // S-RANK ARCHITECT // INDIA</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-title" tabindex="0">
+              <span class="hero-name-first" id="hero-first-name">SHIWANT</span>
+              <span class="hero-name-last" id="hero-last-name">GOYAL</span>
+            </h1>
+
+            <div class="hero-role-pill">
+              <span class="role-dot" aria-hidden="true"></span>
+              <span id="hero-role-text">FULL-STACK DEVELOPER · CREATOR OF COLLEGE BUDDY &amp; TURBO-LANE 3</span>
+            </div>
+
+            <div class="hero-greeting-badge">
+              <span class="greeting-seal" id="hero-greeting-seal">印</span>
+              <span class="greeting-devanagari" id="hero-greeting-text">जय श्री श्याम 🙏🚩</span>
+            </div>
+
+            <nav class="hero-menu" id="hero-menu" aria-label="Primary portfolio navigation">
+              <button class="menu-btn is-selected" type="button" data-nav="projects" data-index="0">
+                <span class="menu-num">01</span>
+                <span class="menu-label">PROJECTS</span>
+                <span class="menu-dagger" aria-hidden="true">
+                  <svg viewBox="0 0 38 16" fill="none"><path d="M2 8L18 2L30 8L18 14L2 8Z" fill="currentColor"/><circle cx="34" cy="8" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+              </button>
+              <button class="menu-btn" type="button" data-nav="skills" data-index="1">
+                <span class="menu-num">02</span>
+                <span class="menu-label">SKILLS</span>
+                <span class="menu-dagger" aria-hidden="true">
+                  <svg viewBox="0 0 38 16" fill="none"><path d="M2 8L18 2L30 8L18 14L2 8Z" fill="currentColor"/><circle cx="34" cy="8" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+              </button>
+              <button class="menu-btn" type="button" data-nav="about" data-index="2">
+                <span class="menu-num">03</span>
+                <span class="menu-label">ABOUT</span>
+                <span class="menu-dagger" aria-hidden="true">
+                  <svg viewBox="0 0 38 16" fill="none"><path d="M2 8L18 2L30 8L18 14L2 8Z" fill="currentColor"/><circle cx="34" cy="8" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+              </button>
+              <button class="menu-btn" type="button" data-nav="contact" data-index="3">
+                <span class="menu-num">04</span>
+                <span class="menu-label">CONTACT</span>
+                <span class="menu-dagger" aria-hidden="true">
+                  <svg viewBox="0 0 38 16" fill="none"><path d="M2 8L18 2L30 8L18 14L2 8Z" fill="currentColor"/><circle cx="34" cy="8" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+              </button>
+            </nav>
+
+            <button class="hero-scroll-cta" id="hero-scroll-cta" type="button">
+              <span class="scroll-chevrons" aria-hidden="true">⌄</span>
+              <span id="hero-cta-text">SCROLL OR SELECT QUEST TO ENTER</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROJECTS -->
+      <section class="screen" id="screen-projects" data-screen="projects" aria-label="Projects">
+        <div class="screen-inner">
+          <div class="sub-top-bar">
+            <div class="sub-title-group">
+              <span class="system-seal system-seal--lg">Ⅰ</span>
+              <div>
+                <div class="sub-eyebrow">DUNGEON ARCHIVE // SECTOR 01</div>
+                <h2 class="sub-heading">PROJECTS</h2>
+              </div>
+            </div>
+            <button class="esc-return-btn" type="button" data-nav="home">ESC · RETURN</button>
+          </div>
+
+          <div class="section-block">
+            <div class="block-header">
+              <div>
+                <div class="block-kicker">FEATURED QUESTS // FLAGSHIP BUILDS</div>
+                <h3 class="block-title">Selected Missions</h3>
+              </div>
+              <div class="filter-tablist" id="project-filters" role="tablist" aria-label="Filter projects"></div>
+            </div>
+
+            <div class="projects-grid" id="featured-projects-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-header block-header--wrap">
+              <div>
+                <div class="block-kicker">GITHUB VAULT // DYNAMIC REPOSITORY SYNC</div>
+                <h3 class="block-title">Open-Source Logs</h3>
+              </div>
+
+              <form class="github-sync-bar" id="github-sync-form">
+                <label class="sr-only" for="github-handle-input">GitHub Username</label>
+                <input
+                  id="github-handle-input"
+                  class="github-input"
+                  type="text"
+                  placeholder="Enter GitHub username to sync live..."
+                  autocomplete="off"
+                />
+                <button class="sync-btn" type="submit">SYNC REPOS</button>
+              </form>
+            </div>
+            <p class="github-status-line" id="github-status-line"></p>
+            <div class="repos-grid" id="github-repos-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS -->
+      <section class="screen skills-theme-telemetry" id="screen-skills" data-screen="skills" aria-label="Skills">
+        <div class="screen-inner">
+          <div class="sub-top-bar skills-top-bar">
+            <div class="sub-title-group">
+              <span class="system-seal system-seal--lg skills-seal">⚡</span>
+              <div>
+                <div class="sub-eyebrow skills-eyebrow">TURBO TELEMETRY // SKILL DECK &amp; ARCADE</div>
+                <h2 class="sub-heading">SKILLS</h2>
+              </div>
+            </div>
+            <button class="esc-return-btn skills-return-btn" type="button" data-nav="home">ESC · RETURN</button>
+          </div>
+
+          <!-- Turbo-Lane Mini (3-Lane Neon Dodge — Telemetry Edition) -->
+          <div class="game-cabinet telemetry-cabinet">
+            <div class="game-hud-strip telemetry-hud">
+              <div class="game-hud-stat">
+                <span class="hud-stat-label">DRIVER</span>
+                <span class="hud-stat-value" id="game-hunter-name">SG</span>
+              </div>
+              <div class="game-hud-stat">
+                <span class="hud-stat-label">ORBS</span>
+                <span class="hud-stat-value" id="game-scrolls-count">0 / 45</span>
+              </div>
+              <div class="game-hud-stat">
+                <span class="hud-stat-label">SCORE</span>
+                <span class="hud-stat-value" id="game-xp">00000</span>
+              </div>
+              <div class="game-hud-stat">
+                <span class="hud-stat-label">SPEED</span>
+                <span class="hud-stat-value" id="game-stage">1.0X</span>
+              </div>
+              <div class="game-hud-actions">
+                <button id="game-auto-btn" class="arcade-chip telemetry-chip" type="button" aria-pressed="false">AUTO-PILOT</button>
+                <button id="game-reset-btn" class="arcade-chip telemetry-chip" type="button">RESTART</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap telemetry-canvas-wrap">
+              <canvas id="monarch-canvas" width="960" height="250" aria-label="Turbo-Lane Mini 3-Lane Neon Dodge Game"></canvas>
+            </div>
+
+            <div class="game-controls-bar">
+              <div class="arcade-dpad">
+                <button id="ctrl-left" class="arcade-btn telemetry-btn" type="button">◀ LANE LEFT</button>
+                <button id="ctrl-jump" class="arcade-btn arcade-btn--primary telemetry-btn--nitro" type="button">⚡ NITRO PULSE</button>
+                <button id="ctrl-right" class="arcade-btn telemetry-btn" type="button">LANE RIGHT ▶</button>
+              </div>
+              <div class="game-hint">Keys: A / D or ◀ / ▶ to Switch Lanes · W / Space for Nitro Pulse</div>
+            </div>
+
+            <div class="skill-readout telemetry-readout" id="skill-readout">
+              <div class="readout-badge telemetry-badge" id="readout-rank">S</div>
+              <div class="readout-main">
+                <div class="readout-title-row">
+                  <span id="readout-name">HTML</span>
+                  <span class="readout-element" id="readout-element">TECH TIER · 94%</span>
+                </div>
+                <p id="readout-desc">Dodge neon traffic &amp; grab Skill Orbs in Turbo-Lane Mini, or click any skill card below.</p>
+              </div>
+              <div class="readout-projects" id="readout-projects"></div>
+            </div>
+          </div>
+
+          <!-- New Telemetry Skills Deck: Filter Pills + Search + Compact Cards -->
+          <div class="skills-matrix-panel telemetry-deck">
+            <div class="skills-toolbar">
+              <div class="skills-gate-tabs" id="skills-gate-tabs" role="tablist" aria-label="Filter skills by category"></div>
+              <div class="skills-search-group">
+                <label class="sr-only" for="skills-search-input">Search skills</label>
+                <input
+                  id="skills-search-input"
+                  class="skills-search-input"
+                  type="search"
+                  placeholder="Search skill (e.g. Supabase, SQL, Canva)..."
+                  autocomplete="off"
+                />
+                <div class="skills-count-pill" id="skills-visible-count">45 SKILLS</div>
+              </div>
+            </div>
+            <div class="skills-compact-grid" id="skill-scrolls-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT -->
+      <section class="screen" id="screen-about" data-screen="about" aria-label="About">
+        <div class="screen-inner">
+          <div class="sub-top-bar">
+            <div class="sub-title-group">
+              <span class="system-seal system-seal--lg">Ⅲ</span>
+              <div>
+                <div class="sub-eyebrow">PLAYER PROFILE // SECTOR 03</div>
+                <h2 class="sub-heading">ABOUT</h2>
+              </div>
+            </div>
+            <button class="esc-return-btn" type="button" data-nav="home">ESC · RETURN</button>
+          </div>
+
+          <div class="about-grid">
+            <aside class="dossier-card">
+              <figure class="portrait-frame">
+                <img id="about-profile-img" src="assets/images/profile-avatar.jpg" onerror="this.onerror=null;this.src='assets/images/profile-avatar.svg';" alt="Shiwant Goyal — Full-Stack Developer" />
+                <figcaption class="portrait-caption">SHIWANT GOYAL // BVIMR, NEW DELHI</figcaption>
+              </figure>
+
+              <div class="attributes-header">SYSTEM ATTRIBUTES // 系統能力</div>
+              <dl class="attributes-list" id="about-attributes"></dl>
+
+              <button id="download-cv-btn" class="cv-btn" type="button">
+                <span>Download CV Dossier (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </aside>
+
+            <article class="bio-card">
+              <blockquote class="bio-quote" id="about-quote"></blockquote>
+              <div class="bio-paragraphs" id="about-bio"></div>
+              <div class="bio-actions">
+                <button class="primary-slash-btn" type="button" data-nav="projects">Explore Quests</button>
+                <button class="ghost-slash-btn" type="button" data-nav="contact">Open System Link</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-block">
+            <div class="block-header">
+              <div>
+                <div class="block-kicker">SYSTEM DOCTRINE // CORE PILLARS</div>
+                <h3 class="block-title">How I Build &amp; Create</h3>
+              </div>
+            </div>
+            <div class="pillars-grid" id="about-pillars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT -->
+      <section class="screen" id="screen-contact" data-screen="contact" aria-label="Contact">
+        <div class="screen-inner">
+          <div class="sub-top-bar">
+            <div class="sub-title-group">
+              <span class="system-seal system-seal--lg">Ⅳ</span>
+              <div>
+                <div class="sub-eyebrow">SYSTEM LINK // SECTOR 04</div>
+                <h2 class="sub-heading">CONTACT</h2>
+              </div>
+            </div>
+            <button class="esc-return-btn" type="button" data-nav="home">ESC · RETURN</button>
+          </div>
+
+          <div class="contact-grid">
+            <div class="channels-card">
+              <h3 class="card-heading">Direct Channels</h3>
+              <p class="card-subcopy">Reach out for full-stack collaborations, project inquiries, internships, or building ambitious products together.</p>
+
+              <div class="email-copy-box" id="email-copy-box">
+                <div>
+                  <div class="channel-group-label">DIRECT TRANSMISSION</div>
+                  <div class="email-value" id="contact-email-display"></div>
+                </div>
+                <button id="copy-email-btn" class="copy-btn" type="button">Copy</button>
+              </div>
+
+              <div class="email-copy-box phone-copy-box" id="phone-copy-box">
+                <div>
+                  <div class="channel-group-label">DIRECT LINE // MOBILE</div>
+                  <a class="email-value phone-link" id="contact-phone-display" href="tel:+919728010951">+91 9728010951</a>
+                </div>
+                <button id="copy-phone-btn" class="copy-btn" type="button">Copy</button>
+              </div>
+
+              <div class="channel-group">
+                <div class="channel-group-label">ENGINEERING &amp; DIRECT // 開発と連絡</div>
+                <div class="channels-list" id="channels-engineering"></div>
+              </div>
+
+              <div class="channel-group">
+                <div class="channel-group-label">SOCIAL &amp; LIVE BUILDS // 発信と制作</div>
+                <div class="channels-list" id="channels-broadcast"></div>
+              </div>
+            </div>
+
+            <form class="message-card" id="contact-form" novalidate>
+              <div class="message-card-head">
+                <div>
+                  <div class="channel-group-label">SYSTEM DISPATCH // DIRECT MESSAGE</div>
+                  <h3 class="card-heading">Send System Dispatch</h3>
+                </div>
+                <span class="modal-sigil" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,3 34,11 34,29 20,37 6,29 6,11" fill="#0d0b1a" stroke="#8b5cf6" stroke-width="2" />
+                    <circle cx="20" cy="20" r="9" stroke="#22d3ee" stroke-width="1.4" />
+                    <path d="M20 8L22.5 17.5L32 20L22.5 22.5L20 32L17.5 22.5L8 20L17.5 17.5L20 8Z" fill="#22d3ee" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="form-field">
+                <label for="msg-name">YOUR NAME</label>
+                <input id="msg-name" name="name" type="text" placeholder="Enter your name..." required />
+              </div>
+
+              <div class="form-field">
+                <label for="msg-email">YOUR EMAIL</label>
+                <input id="msg-email" name="email" type="email" placeholder="you@domain.com" required />
+              </div>
+
+              <div class="form-field">
+                <label for="msg-body">MESSAGE</label>
+                <textarea id="msg-body" name="message" rows="5" placeholder="Tell me about your project, idea, or opportunity..." required></textarea>
+              </div>
+
+              <button class="send-scroll-btn" type="submit">SEND DISPATCH</button>
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         DESKTOP HOME SHORTCUTS BAR
+         ========================================================= -->
+    <footer id="hud-bottom" aria-label="Keyboard shortcuts">
+      <div class="shortcuts-row">
+        <span><kbd>ARROWS</kbd> NAVIGATE</span>
+        <span><kbd>ENTER</kbd> OPEN</span>
+        <span><kbd>1-5</kbd> DIRECT GATE</span>
+        <span><kbd>M</kbd> OST</span>
+        <span><kbd>ESC</kbd> BACK</span>
+      </div>
+      <div class="hud-bottom-tag">◈ SYSTEM // MONARCH STAGE</div>
+    </footer>
+
+    <!-- =========================================================
+         DOCKED NAVIGATION BAR (SUB-SCREENS & MOBILE)
+         ========================================================= -->
+    <nav id="mobile-nav" aria-label="Screen switcher">
+      <button class="dock-btn is-active" type="button" data-nav="home">Home</button>
+      <button class="dock-btn" type="button" data-nav="projects">Projects</button>
+      <button class="dock-btn" type="button" data-nav="skills">Skills</button>
+      <button class="dock-btn" type="button" data-nav="about">About</button>
+      <button class="dock-btn" type="button" data-nav="contact">Contact</button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       PROJECT DOSSIER MODAL
+       ========================================================= -->
+  <dialog id="dossier-modal" aria-labelledby="modal-project-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-sigil" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 34,11 34,29 20,37 6,29 6,11" fill="#0d0b1a" stroke="#8b5cf6" stroke-width="2" />
+              <circle cx="20" cy="20" r="9" stroke="#22d3ee" stroke-width="1.4" />
+              <path d="M20 8L22.5 17.5L32 20L22.5 22.5L20 32L17.5 22.5L8 20L17.5 17.5L20 8Z" fill="#22d3ee" />
+            </svg>
+          </span>
+          <div>
+            <div class="modal-rank" id="modal-project-rank">S-RANK // CLASSIFIED</div>
+            <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+          </div>
+        </div>
+        <button id="modal-close-btn" class="esc-return-btn" type="button">CLOSE [ESC]</button>
+      </div>
+
+      <div class="modal-media" id="modal-media"></div>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-sublabel">QUEST HIGHLIGHTS</div>
+      <ul class="modal-highlights" id="modal-highlights"></ul>
+
+      <div class="modal-sublabel">TECH ARSENAL</div>
+      <div class="tech-chips" id="modal-tech"></div>
+
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       PLAYABLE IN-SITE ARCADE MODAL (<dialog>)
+       ========================================================= -->
+  <dialog id="arcade-modal" aria-labelledby="arcade-game-title">
+    <div class="arcade-surface">
+      <div class="arcade-header">
+        <div class="modal-header-left">
+          <span class="modal-sigil" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 34,11 34,29 20,37 6,29 6,11" fill="#0d0b1a" stroke="#8b5cf6" stroke-width="2" />
+              <circle cx="20" cy="20" r="9" stroke="#22d3ee" stroke-width="1.4" />
+              <path d="M20 8L22.5 17.5L32 20L22.5 22.5L20 32L17.5 22.5L8 20L17.5 17.5L20 8Z" fill="#22d3ee" />
+            </svg>
+          </span>
+          <div>
+            <div class="modal-rank">ARCADE MODE // PLAYABLE BUILD</div>
+            <h3 class="modal-title" id="arcade-game-title">Turbo-Lane 3</h3>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <button id="arcade-restart-btn" class="arcade-chip" type="button" title="Restart Game">⟳ RESTART</button>
+          <button id="arcade-fullscreen-btn" class="arcade-chip" type="button" title="Toggle Fullscreen">⛶ FULLSCREEN</button>
+          <a id="arcade-newtab-link" class="arcade-chip arcade-chip--link" href="https://turbo-lane-3.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN TAB ↗</a>
+          <button id="arcade-close-btn" class="esc-return-btn" type="button">CLOSE [ESC]</button>
+        </div>
+      </div>
+
+      <div class="arcade-stage" id="arcade-stage">
+        <div class="arcade-loader" id="arcade-loader">
+          <span class="loader-ring" aria-hidden="true"></span>
+          <span>LOADING TURBO-LANE 3 ARENA...</span>
+        </div>
+        <iframe
+          id="arcade-iframe"
+          title="Play Turbo-Lane 3"
+          src="about:blank"
+          allow="autoplay; fullscreen; gamepad"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Custom Monarch Sigil Cursor (desktop pointer only) -->
+  <div id="cursor" aria-hidden="true">
+    <span class="cursor-core"></span>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
