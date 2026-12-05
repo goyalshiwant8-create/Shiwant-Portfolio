@@ -1492,7 +1492,11 @@
         return;
       }
 
-      
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "SENDING DISPATCH...";
@@ -1500,7 +1504,6 @@
       feedback.textContent = "Transmitting message to command inbox...";
 
       try {
-
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: {
@@ -1508,27 +1511,45 @@
             Accept: "application/json",
           },
           body: JSON.stringify({
-            
             name,
             email,
             message: body,
           }),
         });
 
-        const result = await res.json();
+        const rawText = await res.text();
+        let result = {};
+        try {
+          result = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          throw new Error(`Endpoint returned HTTP ${res.status} (backend API unavailable)`);
+        }
 
         if (res.ok && result.success) {
-          feedback.innerHTML = `Dispatch sent successfully! Thank you, <strong>${name}</strong> — I will reply to your email soon.`;
+          feedback.textContent = "";
+          const strongName = document.createElement("strong");
+          strongName.textContent = name;
+          feedback.append(
+            "Dispatch sent successfully! Thank you, ",
+            strongName,
+            " — I will reply to your email soon."
+          );
           showToast("System dispatch delivered!");
           e.target.reset();
         } else {
-          throw new Error(result.message || "Submission failed");
+          throw new Error(result.message || `Submission failed (HTTP ${res.status})`);
         }
       } catch (err) {
         const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
         const mailBody = encodeURIComponent(`${body}\n\n— ${name} (${email})`);
         const mailtoHref = `mailto:${DATA.profile.email}?subject=${subject}&body=${mailBody}`;
-        feedback.innerHTML = `Could not send automatically (${err.message}). <a href="${mailtoHref}" style="color:#22d3ee;text-decoration:underline;">Click here to send via email app ↗</a>.`;
+        feedback.textContent = "";
+        const mailLink = document.createElement("a");
+        mailLink.href = mailtoHref;
+        mailLink.style.color = "#22d3ee";
+        mailLink.style.textDecoration = "underline";
+        mailLink.textContent = "Click here to send via email app ↗";
+        feedback.append(`Could not send automatically (${err.message}). `, mailLink, ".");
         showToast("Dispatch fallback ready");
       } finally {
         if (submitBtn) {
